@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Edit Task{% endblock %}
+{% block content %}
+<div class="card mx-auto shadow-sm" style="max-width:600px;">
+<div class="card-body">
+<h3 class="card-title mb-3">Edit Task</h3>
+<form method="post" action="/tasks/{{ task.id }}/edit">
+<div class="mb-3">
+<label class="form-label">Title</label>
+<input type="text" name="title" value="{{ task.title }}" class="form-control" required>
+</div>
+<div class="mb-3">
+<label class="form-label">Description</label>
+<textarea name="description" class="form-control" rows="3">{{ task.description }}</textarea>
+</div>
+<div class="mb-3">
+<label class="form-label">Due Date</label>
+<input type="date" name="due_date" value="{{ task.due_date }}" class="form-control">
+</div>
+<div class="mb-3">
+<label class="form-label">Status</label>
+<select name="status" class="form-select">
+<option value="pending" {% if task.status == 'pending' %}selected{% endif %}>Pending</option>
+<option value="completed" {% if task.status == 'completed' %}selected{% endif %}>Completed</option>
+</select>
+</div>
+<button class="btn btn-primary" type="submit">Update</button>
+<a href="/" class="btn btn-secondary">Cancel</a>
+</form>
+</div>
+</div>
+{% endblock %}
